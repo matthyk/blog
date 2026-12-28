@@ -10,7 +10,7 @@ At apidays Paris 2026, I attended Mike Amundsen’s talk *Making Your APIs AI-Re
 
 Ever since I started working with APIs, I’ve heard people debate whether RESTful URLs should contain verbs or nouns. If they contain nouns, should we use the singular or the plural? Those questions could get surprisingly heated. Over time, plural nouns seem to have become the accepted choice for RESTful URLs.
 
-I’ve never found that debate particularly useful. A team can and should agree on a naming convention for its own API for sure. REST, however, leaves the choice of URL paths to the API designer. You could build a fully REST-compliant API with paths made of random letters, such as `/qzrmvk`. A client can discover that path in a form that also tells it how to call the operation. The client can **and should** use media types and link relations to guide its actions without interpreting the letters in the path (See [Roy Fielding on hypertext-driven REST APIs](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven)).
+I’ve never found that debate particularly useful. A team can and should definitely agree on a naming convention for its own API. REST, however, leaves the choice of URL paths to the API designer. You could build a fully REST-compliant API with paths made of random letters, such as `/qzrmvk`. A client can discover that path in a form that also tells it how to call the operation. The client can **and should** use media types and link relations to guide its actions without interpreting the letters in the path (See [Roy Fielding on hypertext-driven REST APIs](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven)).
 
 ### We have a new audience
 
