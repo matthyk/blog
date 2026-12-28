@@ -69,4 +69,18 @@ const research = defineCollection({
   }),
 });
 
-export const collections = { blog, work, projects, talks, research };
+const teaching = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    course: z.string().optional(),
+    institution: z.string().optional(),
+    slidesURL: z.string().optional(),
+    videoURL: z.string().optional(),
+    draft: z.boolean().optional(),
+  }),
+});
+
+export const collections = { blog, work, projects, talks, research, teaching };

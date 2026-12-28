@@ -8,6 +8,7 @@ export const SITE: Site = {
   NUM_PROJECTS_ON_HOMEPAGE: 3,
   NUM_TALKS_ON_HOMEPAGE: 3,
   NUM_RESEARCH_ON_HOMEPAGE: 3,
+  NUM_LECTURES_ON_HOMEPAGE: 3,
   AUTHOR: "Matthias Keckl"
 };
 
@@ -39,6 +40,11 @@ export const TALKS: Metadata = {
 export const RESEARCH: Metadata = {
   TITLE: "Research",
   DESCRIPTION: "Research projects and publications I have contributed to.",
+};
+
+export const TEACHING: Metadata = {
+  TITLE: "Teaching",
+  DESCRIPTION: "Lectures I have taught and their accompanying materials.",
 };
 
 export const IMPRESSUM: Metadata = {

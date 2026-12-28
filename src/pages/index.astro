@@ -29,6 +29,11 @@ const research = (await getCollection("research"))
   .sort((a, b) => b.data.year - a.data.year)
   .slice(0, SITE.NUM_RESEARCH_ON_HOMEPAGE);
 
+const lectures = (await getCollection("teaching"))
+  .filter(lecture => !lecture.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_LECTURES_ON_HOMEPAGE);
+
 const allwork = (await getCollection("work"))
   .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf())
   .slice(0,SITE.NUM_WORKS_ON_HOMEPAGE);
@@ -182,6 +187,28 @@ const work = await Promise.all(
           </ul>
         ) : (
           <p class="opacity-75">No research added yet.</p>
+        )}
+      </section>
+
+      <section class="animate space-y-6">
+        <div class="flex flex-wrap gap-y-2 items-center justify-between">
+          <h5 class="font-semibold text-black dark:text-white">
+            Teaching
+          </h5>
+          <Link href="/teaching">
+            See all lectures
+          </Link>
+        </div>
+        {lectures.length > 0 ? (
+          <ul class="flex flex-col gap-4">
+            {lectures.map(lecture => (
+              <li>
+                <ArrowCard entry={lecture} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="opacity-75">No lectures added yet.</p>
         )}
       </section>
 

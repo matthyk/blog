@@ -1,0 +1,51 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import FormattedDate from "@components/FormattedDate.astro";
+import BackToPrev from "@components/BackToPrev.astro";
+import Link from "@components/Link.astro";
+
+export async function getStaticPaths() {
+  const lectures = await getCollection("teaching", lecture => !lecture.data.draft);
+  return lectures.map(lecture => ({
+    params: { slug: lecture.slug },
+    props: lecture,
+  }));
+}
+
+type Props = CollectionEntry<"teaching">;
+
+const lecture = Astro.props;
+const { title, description, date, course, institution, slidesURL, videoURL } = lecture.data;
+const { Content } = await lecture.render();
+const courseDetails = [course, institution].filter(Boolean).join(" · ");
+---
+
+<PageLayout title={title} description={description}>
+  <Container>
+    <div class="animate">
+      <BackToPrev href="/teaching">
+        Back to teaching
+      </BackToPrev>
+    </div>
+    <div class="space-y-1 my-10">
+      <div class="animate text-sm">
+        <FormattedDate date={date} />
+      </div>
+      <h1 class="animate text-2xl font-semibold text-black dark:text-white">
+        {title}
+      </h1>
+      {courseDetails && <p class="animate text-sm opacity-75">{courseDetails}</p>}
+      {(slidesURL || videoURL) && (
+        <div class="animate flex gap-2">
+          {slidesURL && <Link href={slidesURL} external>Slides</Link>}
+          {videoURL && <Link href={videoURL} external>Recording</Link>}
+        </div>
+      )}
+    </div>
+    <article class="animate">
+      <Content />
+    </article>
+  </Container>
+</PageLayout>

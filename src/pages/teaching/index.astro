@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import { TEACHING } from "@consts";
+
+const lectures = (await getCollection("teaching"))
+  .filter(lecture => !lecture.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<PageLayout title={TEACHING.TITLE} description={TEACHING.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <h1 class="animate font-semibold text-black dark:text-white">
+        {TEACHING.TITLE}
+      </h1>
+      {lectures.length > 0 ? (
+        <ul class="animate flex flex-col gap-4">
+          {lectures.map(lecture => (
+            <li>
+              <ArrowCard entry={lecture} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="animate opacity-75">Coming soon!</p>
+      )}
+    </div>
+  </Container>
+</PageLayout>
